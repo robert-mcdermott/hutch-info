@@ -3,8 +3,10 @@ import type { DashboardData, Grant, GrantYear, Publication, Summary, Trial } fro
 
 const DataContext = createContext<DashboardData | null>(null)
 
+const BASE = import.meta.env.BASE_URL
+
 async function fetchJSON<T>(path: string): Promise<T> {
-  const res = await fetch(path)
+  const res = await fetch(`${BASE}${path}`)
   if (!res.ok) throw new Error(`Failed to load ${path}: ${res.status}`)
   return res.json() as Promise<T>
 }

@@ -64,6 +64,27 @@ server at `web/` (that serves the source, not the build). Either use
 cd web/dist && python3 -m http.server 8000   # http://localhost:8000
 ```
 
+## Deploy to GitHub Pages
+
+The repo's Pages site is served from a subpath
+(`https://robert-mcdermott.github.io/hutch-info/`), so the build must know the
+base path. `web/vite.config.ts` sets `base: '/hutch-info/'`, and the app reads
+`import.meta.env.BASE_URL` for data and logo URLs.
+
+```bash
+cd web
+npm run build
+cd ..
+rm -rf docs && cp -R web/dist docs
+git add docs web/vite.config.ts web/index.html web/src
+git commit -m "Rebuild dashboard for GitHub Pages"
+git push
+```
+
+In the repository settings, set **Pages → Build and deployment → Source** to
+"Deploy from a branch" and select the branch with `/docs`. If you rename the
+repository, update `base` in `web/vite.config.ts` to match.
+
 ## Data notes
 
 - **Publications** — PubMed affiliation search for "Fred Hutchinson", past 365

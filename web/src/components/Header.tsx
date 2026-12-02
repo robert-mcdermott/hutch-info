@@ -12,7 +12,11 @@ export function Header({ tab, onTab }: { tab: Tab; onTab: (tab: Tab) => void }) 
     <>
       <header className="bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-6 py-3 flex items-center gap-4">
-          <img src="/fred-hutch-logo.png" alt="Fred Hutch Cancer Center" className="h-12" />
+          <img
+            src={`${import.meta.env.BASE_URL}fred-hutch-logo.png`}
+            alt="Fred Hutch Cancer Center"
+            className="h-12"
+          />
           <div className="hidden sm:block h-8 w-px bg-gray-200" />
           <div className="hidden sm:block">
             <div className="text-hutch-navy font-semibold leading-tight">Research Explorer</div>
