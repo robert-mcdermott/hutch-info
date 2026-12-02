@@ -1,0 +1,19 @@
+[project]
+name = "hutch-info"
+version = "0.1.0"
+description = "Fred Hutch Cancer Center research dashboard: publications, grants, and clinical trials"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pubmed-fetch",
+    "trials-fetch",
+    "nihreporter-fetch",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+pubmed-fetch = { git = "https://github.com/robert-mcdermott/pubmed-fetch" }
+trials-fetch = { git = "https://github.com/robert-mcdermott/trials-fetch" }
+nihreporter-fetch = { git = "https://github.com/robert-mcdermott/nihreporter-fetch" }
